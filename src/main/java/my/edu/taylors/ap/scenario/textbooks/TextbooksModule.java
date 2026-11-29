@@ -37,6 +37,7 @@ public class TextbooksModule implements ScenarioModule {
     private final ListingExtractor extractor;
     private final TraceLogger trace;
     private final JsonStore<Listing> listings;
+    private final ListingCreationController listingCreationController;
     private final Path dataDir;
 
     public TextbooksModule(GroupProfile profile, Path dataDir, Path runtimeDir, ChatModel model,
@@ -45,6 +46,8 @@ public class TextbooksModule implements ScenarioModule {
                 TextbookRules.from(profile), clock);
         this.listings = JsonStore.seeded(dataDir.resolve("listings.json"),
                 runtimeDir.resolve("listings.json"), Listing.class);
+        this.listingCreationController = new ListingCreationController(
+                new ListingCreationService(service, listings));
         this.extractor = AiServices.builder(ListingExtractor.class).chatModel(model).build();
         this.trace = trace;
         this.dataDir = dataDir;
@@ -52,7 +55,7 @@ public class TextbooksModule implements ScenarioModule {
 
     @Override public Scenario scenario() { return Scenario.TEXTBOOKS; }
 
-    @Override public List<Object> tools() { return List.of(); }
+    @Override public List<Object> tools() { return List.of(listingCreationController); }
 
     @Override public List<InputGuardrail> inputGuardrails() { return List.of(new ScopeInputGuardrail(trace)); }
     @Override public List<OutputGuardrail> outputGuardrails() { return List.of(new ContactPrivacyGuardrail(trace)); }
