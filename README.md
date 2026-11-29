@@ -1,6 +1,6 @@
 # ITS66704 – Scenario 5: Textbook Exchange Agent (Group 45)
 
-This is the **shared main/base project** for Group 45. It contains the application framework, Scenario 5 data, shared textbook domain rules and services, tests, configuration, memory, guardrails, and available development trace evidence. **The five Scenario 5 conversational tools are intentionally not implemented or registered here.** Each member adds their assigned tool on their own branch.
+This is Group 45 main base. It contains the application framework, Scenario 5 data, shared textbook domain rules and services, tests, configuration, memory, guardrails, and available development trace evidence. **The five Scenario 5 conversational tools are intentionally not implemented or registered here.** Each member adds their assigned tool on their own branch.
 
 ## Requirements
 
