@@ -51,3 +51,6 @@ Branch names and detailed instructions are in [`docs/GITHUB_WORKFLOW.md`](docs/G
 ## Contribution integrity
 
 Each member should make a genuine, identifiable contribution to their assigned tool. Preserve real development traces; never fabricate or edit trace evidence to make it appear genuine.
+
+
+Group 45 integration base: individual tool implementations are delivered as separate feature-branch ZIP packages. See `docs/GITHUB_TOOL_INTEGRATION.md`. T5 recognises checksum-valid ISBN-13 values before phone-number detection.

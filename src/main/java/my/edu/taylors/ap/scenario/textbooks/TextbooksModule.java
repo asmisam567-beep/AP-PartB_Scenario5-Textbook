@@ -24,7 +24,6 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
-/** Scenario 5 base module. Group members add and register their own tools on separate branches. */
 public class TextbooksModule implements ScenarioModule {
 
     interface ListingExtractor {
@@ -53,7 +52,6 @@ public class TextbooksModule implements ScenarioModule {
 
     @Override public Scenario scenario() { return Scenario.TEXTBOOKS; }
 
-    /** Intentionally empty in the base branch. Members register their own controllers here. */
     @Override public List<Object> tools() { return List.of(); }
 
     @Override public List<InputGuardrail> inputGuardrails() { return List.of(new ScopeInputGuardrail(trace)); }
@@ -80,7 +78,6 @@ public class TextbooksModule implements ScenarioModule {
                 + " (not listed yet).", () -> saveStructuredListing(userId, req, asking));
     }
 
-    /** Human-confirmed structured action; this is not one of the five conversational tools. */
     private String saveStructuredListing(String userId, ListingRequest req, long asking) throws DataAccessException {
         String id = "L-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
         listings.append(new Listing(id, req.isbn(), userId, null, null,
