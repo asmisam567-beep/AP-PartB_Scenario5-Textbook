@@ -4,10 +4,6 @@ import my.edu.taylors.ap.scenario.common.RuleViolationException;
 import my.edu.taylors.ap.scenario.grooming.*;
 import my.edu.taylors.ap.scenario.makerspace.*;
 import my.edu.taylors.ap.scenario.rooms.*;
-import my.edu.taylors.ap.scenario.textbooks.Book;
-import my.edu.taylors.ap.scenario.textbooks.TextbookExceptions;
-import my.edu.taylors.ap.scenario.textbooks.TextbookRules;
-import my.edu.taylors.ap.scenario.textbooks.TextbookService;
 import org.junit.jupiter.api.Test;
 
 import java.time.*;
@@ -120,23 +116,4 @@ class OtherScenarioServicesTest {
         assertThrows(RuleViolationException.class, () -> s.assignGroomer("S", sat, LocalTime.parse("17:30"), 45, List.of()));
     }
 
-    static final TextbookRules TB = new TextbookRules(10, 15, 800, 5);
-
-    @Test
-    void textbookPricing() throws RuleViolationException {
-        TextbookService s = new TextbookService(List.of(), TB, at("2026-11-02T10:00"));
-        Book current = new Book("9780000000101", "Intro Java", 12, 2021, 25900, null);
-        
-        assertEquals(12950, s.suggestedSen(current, "B"));
-        Book old = new Book("9780000000095", "Intro Java", 11, 2018, 23900, "9780000000101");
-        
-        assertEquals(3450, s.suggestedSen(old, "D"));
-        Book cheap = new Book("1", "Cheap", 1, 2000, 2000, null);
-        assertEquals(800, s.suggestedSen(cheap, "C"));                 
-        assertEquals(15540, s.maxAskingSen(12950));                      
-        assertEquals(10500, s.buyerTotalSen(10000));                     
-        assertThrows(TextbookExceptions.OverpricedListingException.class, () -> s.validateListing(current, "B", 15541, ""));
-        assertThrows(TextbookExceptions.MissingDisclosureException.class, () -> s.validateListing(old, "D", 3000, " "));
-        assertEquals(4550, TextbookService.parseRinggit("RM45.50"));
-    }
 }

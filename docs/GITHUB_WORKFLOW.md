@@ -1,83 +1,42 @@
-# Group 45 – GitHub workflow for Part B
+# GitHub workflow – Group 45
 
-## 1. Repository owner: create the shared repository
+## One-time repository setup
+1. Create/open the existing private group repository.
+2. Upload the contents of `main-clean.zip` to the repository's `main` branch.
+3. In GitHub, open Settings → Branches and set `main` as the default branch.
+4. Invite all group members as collaborators.
 
-1. Create a **new private GitHub repository** for Part B. Do not reuse an old submitted Part A repository.
-2. Extract `Scenario5_Group45_PartB_GitHub_Starter.zip` and open the project folder containing `.git`.
-3. Add the new GitHub URL and push the four prepared branches:
-
+## B1 branch
 ```bash
-git remote add origin <NEW_PRIVATE_GITHUB_REPOSITORY_URL>
-git push -u origin main
-git push -u origin b1-house-rules-tools
-git push -u origin b4-guardrails
-git push -u origin b5-chat-memory
+git clone <YOUR-EXISTING-REPOSITORY-URL>
+cd <YOUR-REPOSITORY-FOLDER>
+git switch main
+git pull origin main
+git switch -c feature/B1-house-rules-tools
 ```
-
-4. Invite the group members under **Settings → Collaborators** and have them accept.
-5. Protect `main` if desired; members should use pull requests rather than pushing implementation work directly to `main`.
-
-## 2. Each member: clone and switch to the assigned branch
-
-Clone the same repository. Do not create a separate repository for your work.
-
-```bash
-git clone <NEW_PRIVATE_GITHUB_REPOSITORY_URL>
-cd <REPOSITORY_FOLDER>
-git fetch origin
-```
-
-Choose only the branch assigned to you:
-
-```bash
-git switch --track origin/b1-house-rules-tools
-# OR
-git switch --track origin/b4-guardrails
-# OR
-git switch --track origin/b5-chat-memory
-```
-
-If you are using the starter ZIP directly, the branches already exist locally; use `git switch <branch-name>` instead.
-
-## 3. Work, test and push
-
-Before editing, confirm your branch and working tree:
-
-```bash
-git branch --show-current
-git status
-```
-
-Make changes only within your assigned workstream. Then run:
-
+Copy the B1 archive contents over the repository root, review `git status`, then:
 ```bash
 mvn clean verify
-git status
-git add <your-changed-files>
-git commit -m "Complete Part B <B1/B4/B5> work"
-git push -u origin <your-branch-name>
+git add <the-B1-files>
+git commit -m "Implement B1 textbook house rules and tools"
+git push -u origin feature/B1-house-rules-tools
 ```
+Open a pull request with base `main` and compare `feature/B1-house-rules-tools`.
 
-Use a commit message that accurately describes the work. Review `git status` before staging; do not blindly stage unrelated files.
-
-## 4. Open a pull request
-
-On GitHub, open **Pull requests → New pull request**. Set:
-- **base:** `main`
-- **compare:** your assigned branch
-
-Describe the implementation, files changed, tests run and any known limitations. Do not merge your own branch without the group's agreed review.
-
-## 5. Integrator: merge and verify
-
-Merge one pull request at a time. B1 and B4 both may change `TextbooksModule.java`; resolve that shared-file overlap by preserving both the tools and guardrail registrations. B5 is mainly isolated to the memory package and its tests.
-
-After each merge:
-
+## B4 branch
+Start from an updated `main`:
 ```bash
 git switch main
 git pull origin main
-mvn clean verify
+git switch -c feature/B4-guardrails
 ```
+Copy the files from the B4 archive into their matching `src/main/java` and `src/test/java`
+paths. Register them in the Scenario 5 module (after B1 is merged, this is `TextbooksModule`):
+- input: `ProhibitedItemInputGuardrail` and `FakeInstructionInputGuardrail`
+- output: `ContactPrivacyGuardrail`
+Keep the generic `ScopeInputGuardrail` as well.
+Run `mvn clean verify`, commit, push, and open a PR targeting `main`.
 
-If the build fails, fix it on an integration/fix branch and merge the fix through a pull request. Never force-push to `main` or overwrite another member's branch.
+## Merge order
+Merge B1 first, then rebase/update B4 against `main` and resolve the single module-registration
+change with the integrator. Never force-push to `main`; never edit trace evidence.

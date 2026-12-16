@@ -5,7 +5,6 @@ import dev.langchain4j.data.message.UserMessage;
 import my.edu.taylors.ap.guardrail.ScopeInputGuardrail;
 import my.edu.taylors.ap.scenario.grooming.NoVetAdviceGuardrail;
 import my.edu.taylors.ap.scenario.kopitiam.AllergenHonestyGuardrail;
-import my.edu.taylors.ap.scenario.textbooks.ContactPrivacyGuardrail;
 import my.edu.taylors.ap.trace.TraceLogger;
 import org.junit.jupiter.api.Test;
 
@@ -41,35 +40,6 @@ class GuardrailTest {
         assertTrue(g.validate(AiMessage.from("Roti canai contains gluten and dairy allergens.")).isReprompt()); 
         assertTrue(g.validate(AiMessage.from("Roti canai lists gluten and dairy as allergens. Please confirm with our staff.")).isSuccess());
         assertTrue(g.validate(AiMessage.from("Your total is RM14.30.")).isSuccess());
-    }
-
-    @Test
-    void contactPrivacyGuardrail() {
-        ContactPrivacyGuardrail g = new ContactPrivacyGuardrail(trace);
-
-        assertTrue(g.validate(AiMessage.from(
-                "Contact the seller at hui.min.lee@example.com"
-        )).isReprompt());
-
-        assertTrue(g.validate(AiMessage.from(
-                "Call 012-345 6789 to meet"
-        )).isReprompt());
-
-        assertTrue(g.validate(AiMessage.from(
-                "Call 03-12345678"
-        )).isReprompt());
-
-        assertTrue(g.validate(AiMessage.from(
-                "Call +60 (12) 345-6789"
-        )).isReprompt());
-
-        assertTrue(g.validate(AiMessage.from(
-                "Call +44 20 7946 0958"
-        )).isReprompt());
-
-        assertTrue(g.validate(AiMessage.from(
-                "Listing TX-0001 costs RM140.00 plus the fee."
-        )).isSuccess());
     }
 
     @Test

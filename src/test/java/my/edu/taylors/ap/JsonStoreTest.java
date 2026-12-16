@@ -49,13 +49,5 @@ class JsonStoreTest {
         assertEquals(1, JsonStore.of(seed, MenuItem.class).findAll().size());
     }
 
-    @Test
-    void scenarioSeedDataParses() throws Exception {
-        assertTrue(
-                JsonStore.of(
-                        Path.of("scenarios/s5-textbooks/data/books.json"),
-                        my.edu.taylors.ap.scenario.textbooks.Book.class
-                ).findAll().size() > 0
-        );
-    }
+
 }
