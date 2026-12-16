@@ -1,4 +1,4 @@
-MAIN CLEAN BASE: no Scenario 5 B1 business-rule/tool implementation and no B4 scenario guardrails.
+B1 FEATURE BRANCH: clean main plus Scenario 5 rule/services/tools/module and tests. B4 guardrails are excluded.
 
 .cursorrules
 .github/copilot-instructions.md
@@ -7,8 +7,10 @@ MAIN CLEAN BASE: no Scenario 5 B1 business-rule/tool implementation and no B4 sc
 AGENTS.md
 AI_USAGE_LOG.md
 CLAUDE.md
+DELIVERABLE_MANIFEST.txt
 GEMINI.md
 README.md
+README_B1_BRANCH.md
 Report Part A group 45.pdf
 config.properties
 docs/BRANCH_PLAN.md
@@ -96,6 +98,28 @@ src/main/java/my/edu/taylors/ap/scenario/rooms/RoomRules.java
 src/main/java/my/edu/taylors/ap/scenario/rooms/RoomService.java
 src/main/java/my/edu/taylors/ap/scenario/rooms/RoomTools.java
 src/main/java/my/edu/taylors/ap/scenario/rooms/RoomsModule.java
+src/main/java/my/edu/taylors/ap/scenario/textbooks/Book.java
+src/main/java/my/edu/taylors/ap/scenario/textbooks/BookSearchController.java
+src/main/java/my/edu/taylors/ap/scenario/textbooks/BookSearchService.java
+src/main/java/my/edu/taylors/ap/scenario/textbooks/Interest.java
+src/main/java/my/edu/taylors/ap/scenario/textbooks/InterestController.java
+src/main/java/my/edu/taylors/ap/scenario/textbooks/InterestService.java
+src/main/java/my/edu/taylors/ap/scenario/textbooks/Listing.java
+src/main/java/my/edu/taylors/ap/scenario/textbooks/ListingContentValidator.java
+src/main/java/my/edu/taylors/ap/scenario/textbooks/ListingCreationController.java
+src/main/java/my/edu/taylors/ap/scenario/textbooks/ListingCreationService.java
+src/main/java/my/edu/taylors/ap/scenario/textbooks/ListingRequest.java
+src/main/java/my/edu/taylors/ap/scenario/textbooks/ListingSearchController.java
+src/main/java/my/edu/taylors/ap/scenario/textbooks/ListingSearchService.java
+src/main/java/my/edu/taylors/ap/scenario/textbooks/MarketplaceController.java
+src/main/java/my/edu/taylors/ap/scenario/textbooks/MarketplaceService.java
+src/main/java/my/edu/taylors/ap/scenario/textbooks/PriceSuggestionController.java
+src/main/java/my/edu/taylors/ap/scenario/textbooks/PriceSuggestionService.java
+src/main/java/my/edu/taylors/ap/scenario/textbooks/Purchase.java
+src/main/java/my/edu/taylors/ap/scenario/textbooks/TextbookExceptions.java
+src/main/java/my/edu/taylors/ap/scenario/textbooks/TextbookRules.java
+src/main/java/my/edu/taylors/ap/scenario/textbooks/TextbookService.java
+src/main/java/my/edu/taylors/ap/scenario/textbooks/TextbooksModule.java
 src/main/java/my/edu/taylors/ap/trace/Json.java
 src/main/java/my/edu/taylors/ap/trace/TraceChatModelListener.java
 src/main/java/my/edu/taylors/ap/trace/TraceLogger.java
@@ -114,3 +138,7 @@ src/test/java/my/edu/taylors/ap/memory/FileChatMemoryStoreTest.java
 src/test/java/my/edu/taylors/ap/scenario/KopitiamServiceTest.java
 src/test/java/my/edu/taylors/ap/scenario/MyServiceTest.java
 src/test/java/my/edu/taylors/ap/scenario/OtherScenarioServicesTest.java
+src/test/java/my/edu/taylors/ap/scenario/textbooks/InterestServiceTest.java
+src/test/java/my/edu/taylors/ap/scenario/textbooks/ListingCreationServiceTest.java
+src/test/java/my/edu/taylors/ap/scenario/textbooks/TextbookServiceTest.java
+src/test/java/my/edu/taylors/ap/scenario/textbooks/TextbooksModuleTest.java
